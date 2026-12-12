@@ -4,6 +4,37 @@ An interactive Power BI dashboard designed to monitor and analyze marketing perf
 
 ---
 
+## 🔍 Key findings
+
+Every number below is read off the dashboard screenshots in `images/`, with the year slicer set to **2023**.
+
+- **Conversion rate: 11.58%** for the year, from 22.64% in January down to 4.17% in September and back to 11.54% in December.
+- **Reach: 5.00M views, 1.26M clicks and 336.2K likes** over the same period.
+- **Average rating: 3.73** across 440 reviews (27 one-star, 36 two-star, 104 three-star, 137 four-star, 136 five-star).
+- **Hockey Stick converts best at 21.62%**, Volleyball worst at 3.57%.
+- **Climbing Rope is rated highest at 4.1**, Yoga Mat lowest at 3.3.
+
+---
+
+## 🗂️ Data
+
+The source is six CSV exports: `products`, `customers`, `geography`, `customer_reviews`, `engagement_data` and `customer_journey`. They were loaded into a SQL Server database named `Marketing`, and `Marketing.sql` runs the cleaning steps on them before the Power BI model is built on top.
+
+The CSVs are **not** included in this repo and there is no download link recorded for them. The report does not need them: `Marketing.pbix` already contains the imported data model, so it opens and refreshes as it stands. Re-running the SQL from scratch does need the original exports.
+
+Row counts visible in the dashboard: **20 products** and **440 customer reviews** (2023 selection). The row counts for `customers`, `geography`, `engagement_data` and `customer_journey` are not recorded in this repo.
+
+### Files
+
+| File | Contents |
+| --- | --- |
+| `Marketing.sql` | Analysis script: price bands, customer geography, review text cleanup, engagement split, journey de-duplication. Runs top to bottom against the `Marketing` database. |
+| `explore.sql` | The raw `SELECT *` dumps used to profile the tables, kept for reference. |
+| `Marketing.pbix` | The Power BI report. |
+| `images/` | Dashboard screenshots used below. |
+
+---
+
 ## 📌 Project Overview
 
 This dashboard provides a comprehensive overview of marketing performance by consolidating data from multiple sources into a single interactive report.
